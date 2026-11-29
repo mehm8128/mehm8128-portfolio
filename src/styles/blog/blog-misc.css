@@ -12,7 +12,7 @@
 }
 
 /** インラインコードブロックのみに効かせる */
-.content :not(pre) code {
+.content :not(pre) > code {
   background: var(--color-code);
   padding: 0.05rem 0.3rem;
   margin: 0 0.125rem; /** text-autospace: normalは1/8なので */
@@ -33,6 +33,14 @@
   padding: 0.5rem 1rem;
   background: var(--color-surface);
   border-radius: 0 0.25rem 0.25rem 0;
+}
+
+.content blockquote > :first-child {
+  margin-top: 0;
+}
+
+.content blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .content em {

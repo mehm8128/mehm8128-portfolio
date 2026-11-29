@@ -4,6 +4,9 @@ interface Background {
 
 export const backgrounds: Background[] = [
   {
+    text: "2026年7月～ ウェブアクセシビリティ基盤委員会（WAIC）作業部会2 部会委員",
+  },
+  {
     text: "2025年12月～ ウェブアクセシビリティ基盤委員会（WAIC）作業部会2 作業協力者",
   },
   { text: "2025年4月～ サイボウズ株式会社" },
