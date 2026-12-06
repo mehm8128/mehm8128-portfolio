@@ -24,7 +24,7 @@ export const blogs = [
   },
   {
     title: "Web Sustainability Guidelinesを読む会",
-    link: "https://zenn.dev/topics/cybozuwebstandards",
+    link: "https://zenn.dev/p/wsgj",
   },
   {
     title: "Rustでmini-gitを作った話",
