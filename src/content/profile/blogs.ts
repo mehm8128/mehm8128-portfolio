@@ -5,15 +5,11 @@ interface Blog {
 
 export const blogs = [
   {
-    title: "Rustでmini-gitを作った話",
-    link: "https://trap.jp/post/2036/",
+    title: "What is “Accessibility Supported” in WCAG, and what is its future?",
+    link: "https://www.24a11y.com/2026/what-is-accessibility-supported-in-wcag-and-what-is-its-future/",
   },
   {
     title: "Web 標準動向",
-    link: "https://zenn.dev/topics/cybozuwebstandards",
-  },
-  {
-    title: "Web Sustainability Guidelinesを読む会",
     link: "https://zenn.dev/topics/cybozuwebstandards",
   },
   {
@@ -25,6 +21,14 @@ export const blogs = [
     title:
       "ウェブアクセシビリティ基盤委員会（WAIC）にてサイボウズメンバーはこんな活動をしています",
     link: "https://blog.cybozu.io/entry/2026/04/28/170000",
+  },
+  {
+    title: "Web Sustainability Guidelinesを読む会",
+    link: "https://zenn.dev/topics/cybozuwebstandards",
+  },
+  {
+    title: "Rustでmini-gitを作った話",
+    link: "https://trap.jp/post/2036/",
   },
   {
     title:
@@ -42,6 +46,11 @@ export const blogs = [
   {
     title: "Referencing HTML elements inside Shadow DOM",
     link: "https://htmhell.dev/adventcalendar/2025/4/",
+  },
+  {
+    title:
+      "The struggle with the IME composition issue during form submit events",
+    link: "https://www.htmhell.dev/adventcalendar/2026/3/",
   },
   {
     title: "2024年のa11y活動報告",
