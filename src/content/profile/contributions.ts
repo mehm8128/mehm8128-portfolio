@@ -21,6 +21,15 @@ export const contributions = [
     link: "https://github.com/mdn/translated-content/pulls?q=sort%3Aupdated-desc+is%3Apr+author%3Amehm8128+",
   },
   {
+    title: "Pull Request to w3c-cg/aria-at",
+    link: "https://github.com/w3c-cg/aria-at/pulls?q=is%3Apr+state%3Aclosed+author%3Amehm8128",
+  },
+  {
+    title:
+      "Add PC-Talker as an extended AT #419 · accessibilitysupported/a11ysupport.io",
+    link: "https://github.com/accessibilitysupported/a11ysupport.io/pull/419",
+  },
+  {
     title:
       'fix: announce all content inside `role="alert"` #20056 · nvaccess/nvda',
     link: "https://github.com/nvaccess/nvda/pull/20056",
