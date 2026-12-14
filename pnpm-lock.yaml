@@ -223,7 +223,7 @@ importers:
         version: 1.4.6
       '@r4ai/remark-callout':
         specifier: ^0.6.2
-        version: 0.6.2
+        version: 0.6.3
       '@vercel/og':
         specifier: ^0.11.0
         version: 0.11.1
@@ -1262,8 +1262,8 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@r4ai/remark-callout@0.6.2':
-    resolution: {integrity: sha512-yRj0dzEqdGYquJqTcr68CtAAh47AamWGMbZwiXBTeH6tf2MAh3Rc8C3xYhsRHKX91j9h5JZPTV2YLv+zL08AHQ==}
+  '@r4ai/remark-callout@0.6.3':
+    resolution: {integrity: sha512-hpZArmVJ1MzUZXl+roBHScZf4fs0PMfWSeqdh7SEMbADWyYynqwan95F1TUCHBZ8qcqvEYNH+mXGpq3+sYBQkA==}
     engines: {node: '>=16'}
 
   '@resvg/resvg-wasm@2.4.0':
@@ -5657,7 +5657,7 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@r4ai/remark-callout@0.6.2':
+  '@r4ai/remark-callout@0.6.3':
     dependencies:
       defu: 6.1.7
       unist-util-visit: 5.2.0
