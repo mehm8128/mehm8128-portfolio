@@ -25,4 +25,4 @@ pnpm-debug.log*
 
 public/remark-link-card-plus
 
-.wrangler/
+.cloudflare/
