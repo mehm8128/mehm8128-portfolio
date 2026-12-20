@@ -23,7 +23,7 @@ export default defineConfig({
         remarkLinkCard,
         {
           ogTransformer: (
-            /** @type {import("remark-link-card-plus").OgData} */ ogData
+            /** @type {import("remark-link-card-plus").OgData} */ ogData,
           ) => {
             return {
               ...ogData,
