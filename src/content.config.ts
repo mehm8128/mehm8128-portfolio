@@ -90,4 +90,3 @@ const adv2026 = defineCollection({
 });
 
 export const collections = { blog, adv2024, adv2025, adv2026 };
-
