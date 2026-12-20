@@ -8,17 +8,17 @@ type HastNode = Root | Root["children"][number];
  * @mehm8128/rehype-toc は見出しがなくても空の目次を挿入してしまうため、それを防ぐ。
  */
 export function rehypeCollapsibleTocIfHeadingExists() {
-	const insertToc = rehypeCollapsibleToc();
-	return (tree: Root) => {
-		if (hasHeading(tree)) {
-			insertToc(tree);
-		}
-	};
+  const insertToc = rehypeCollapsibleToc();
+  return (tree: Root) => {
+    if (hasHeading(tree)) {
+      insertToc(tree);
+    }
+  };
 }
 
 function hasHeading(node: HastNode): boolean {
-	if (node.type === "element" && /^h[2-6]$/.test(node.tagName)) {
-		return true;
-	}
-	return "children" in node && node.children.some(hasHeading);
+  if (node.type === "element" && /^h[2-6]$/.test(node.tagName)) {
+    return true;
+  }
+  return "children" in node && node.children.some(hasHeading);
 }

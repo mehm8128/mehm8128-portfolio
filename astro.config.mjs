@@ -13,7 +13,7 @@ import { rehypeCollapsibleTocIfHeadingExists } from "./src/functions/rehypeColla
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://portfolio.hm8128.me",
+  site: "https://weblog.hm8128.me",
   integrations: [mdx(), sitemap(), react()],
 
   markdown: {
@@ -23,7 +23,7 @@ export default defineConfig({
         remarkLinkCard,
         {
           ogTransformer: (
-            /** @type {import("remark-link-card-plus").OgData} */ ogData
+            /** @type {import("remark-link-card-plus").OgData} */ ogData,
           ) => {
             return {
               ...ogData,

@@ -26,7 +26,7 @@ ymrlさんのスライドを見ても分かるように、実際にスクリー�
 
 そして、この問題を少しでも解決するために最近導入されたのが、[ARIA Notify](https://developer.mozilla.org/en-US/docs/Web/API/Document/ariaNotify)です。
 
-- [命令的な ARIA ライブリージョン：ARIA Notifyの紹介 - mehm8128のWeblog](https://portfolio.hm8128.me/blog/aria-notify-introduction/)
+- [命令的な ARIA ライブリージョン：ARIA Notifyの紹介 - mehm8128のWeblog](https://weblog.hm8128.me/blog/aria-notify-introduction/)
 - [ARIA Notifyについて - Speaker Deck](https://speakerdeck.com/ryokatsuse/aria-notifynituite)
 
 ユーザーが何かアクションを起こした結果のフィードバックとして情報を伝達したいときに、隠れたHTML要素にHTML要素を配置して、ライブリージョンを用いて伝達するようなhackが使われることがあります。

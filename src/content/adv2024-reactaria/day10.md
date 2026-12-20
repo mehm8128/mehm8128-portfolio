@@ -42,7 +42,7 @@ function ListItem({ item, state }) {
   let { rowProps, gridCellProps, isPressed } = useGridListItem(
     { node: item },
     state,
-    ref
+    ref,
   );
 
   let { isFocusVisible, focusProps } = useFocusRing();

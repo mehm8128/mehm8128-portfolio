@@ -29,7 +29,7 @@ function Calendar(props) {
 
   let { calendarProps, prevButtonProps, nextButtonProps, title } = useCalendar(
     props,
-    state
+    state,
   );
 
   return (

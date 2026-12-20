@@ -22,7 +22,7 @@ Aria Snapshotsには、普段testing-libraryやPlaywrightで`expect()`などを�
 
 ### テストしたい項目を1つ1つ考えて、コードに落とし込む必要がない
 
-testing-libraryでアサーションテストをする場合は、例えばReact Ariaでは[去年の記事](https://portfolio.hm8128.me/adv2024-reactaria/day14)で書いたように、「このロールがついている」「tabIndexが0である」「aria-disabledがついている」というようなテストを1つ1つ書いていく必要があります。また、「aria-labelledbyにちゃんとこのIDが指定されている」のようなテストもありました。
+testing-libraryでアサーションテストをする場合は、例えばReact Ariaでは[去年の記事](https://weblog.hm8128.me/adv2024-reactaria/day14)で書いたように、「このロールがついている」「tabIndexが0である」「aria-disabledがついている」というようなテストを1つ1つ書いていく必要があります。また、「aria-labelledbyにちゃんとこのIDが指定されている」のようなテストもありました。
 しかし、Aria Snapshotsでは、テスト対象のコンポーネントに対してax treeという形でスナップショットを撮り、前回分と比較するだけで済むようになります。
 もちろんこれによるデメリットもいくつかあります。アサーションテストとスナップショットテストの比較については、もう少し詳細に公式ドキュメントに記載があるので、読んでみてください。
 
@@ -83,7 +83,7 @@ https://github.com/microsoft/playwright/blob/1513578204d1e8ff283883d568ba9551b58
 
 `toAriaNode()`をもう少し見ていきます。
 この関数では、主にaccessible nameやrole、ARIA statesなどの計算・取得をしていて、それらの情報を`AriaNode`としてオブジェクトに詰め込んだものをreturnします。
-これらの計算処理は、[過去に書いた記事](https://portfolio.hm8128.me/blog/query-by-role)で軽く紹介している`getByRole`などで行われている計算処理と同じ関数が用いられています。具体的には[`roleUtils.ts`](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts)というファイルの[getAriaRole()](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts#L242-L252)や[getElementAccessibleName()](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts#L460-L484)、[getAriaSelected()](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts#L949-L957)などです。
+これらの計算処理は、[過去に書いた記事](https://weblog.hm8128.me/blog/query-by-role)で軽く紹介している`getByRole`などで行われている計算処理と同じ関数が用いられています。具体的には[`roleUtils.ts`](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts)というファイルの[getAriaRole()](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts#L242-L252)や[getElementAccessibleName()](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts#L460-L484)、[getAriaSelected()](https://github.com/microsoft/playwright/blob/e58f076d426d8d2a70b4b6cf4010d3343116e950/packages/injected/src/roleUtils.ts#L949-L957)などです。
 
 Testing Libraryだとここらへんの処理は、記事で紹介している[aria-query](https://github.com/A11yance/aria-query)や[dom-accessibility-api](https://github.com/eps1lon/dom-accessibility-api)のような外部ライブラリを用いて実行しているのですが、Playwrightでは全部自前実装しています。ただ、W3Cの[wai-aria](https://www.w3.org/TR/wai-aria-1.2/)や[html-aam](https://www.w3.org/TR/html-aam-1.0/)、[acc-name](https://www.w3.org/TR/accname-1.2/)などの仕様書へのリンクがたくさん貼られているので、だいぶ読みやすいです。
 

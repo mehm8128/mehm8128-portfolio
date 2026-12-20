@@ -37,7 +37,7 @@ function ColorArea(props) {
 
   let { colorAreaProps, xInputProps, yInputProps, thumbProps } = useColorArea(
     { ...props, inputXRef, inputYRef, containerRef },
-    state
+    state,
   );
 
   let { focusProps, isFocusVisible } = useFocusRing();

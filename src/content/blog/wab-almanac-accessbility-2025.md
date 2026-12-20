@@ -93,7 +93,7 @@ ARIAの利用がロール、プロパティともに全体的に増えている�
 
 ライブリージョンやvisually hiddenについては、[ARIA Notify](https://developer.mozilla.org/en-US/docs/Web/API/Document/ariaNotify)との関係やその動向に注目していきたいです。
 
-https://portfolio.hm8128.me/blog/aria-notify-introduction
+https://weblog.hm8128.me/blog/aria-notify-introduction
 
 ## アクセシビリティオーバーレイ
 
@@ -108,7 +108,7 @@ https://portfolio.hm8128.me/blog/aria-notify-introduction
 
 > User Preferences Will Matter More Than Page-Level Settings
 
-という記述、[Accessibility at the Edge Community Groupの動き](https://portfolio.hm8128.me/blog/tpac2025/#dynamic-accessibility-remediation-a-report-from-the-accessibility-at-the-edge-community-group)からも、今後個人の特性に合わせてWebサイトの表示方法を調整できるようにする動きがより拡大していくと考えられますが、適切な方法でパーソナライゼーションを進めることが求められます。
+という記述、[Accessibility at the Edge Community Groupの動き](https://weblog.hm8128.me/blog/tpac2025/#dynamic-accessibility-remediation-a-report-from-the-accessibility-at-the-edge-community-group)からも、今後個人の特性に合わせてWebサイトの表示方法を調整できるようにする動きがより拡大していくと考えられますが、適切な方法でパーソナライゼーションを進めることが求められます。
 
 ## 国ごとの統計
 

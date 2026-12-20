@@ -20,7 +20,7 @@ export const generateAdventCalendar = (
   posts: Post[],
   year: number,
   endDate = 24, // 25の場合があるので指定できるようにしている
-  month = 11 // 0-indexed（デフォルトは12月）
+  month = 11, // 0-indexed（デフォルトは12月）
 ): CalendarWeek[] => {
   const calendarDays: CalendarDay[] = [];
 
@@ -49,7 +49,7 @@ export const generateAdventCalendar = (
       (p) =>
         p.publishedDate.getFullYear() === year &&
         p.publishedDate.getMonth() === month &&
-        p.publishedDate.getDate() === day
+        p.publishedDate.getDate() === day,
     );
 
     calendarDays.push({

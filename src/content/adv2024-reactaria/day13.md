@@ -28,7 +28,7 @@ function Disclosure(props) {
   let { buttonProps: triggerProps, panelProps } = useDisclosure(
     props,
     state,
-    panelRef
+    panelRef,
   );
   let { buttonProps } = useButton(triggerProps, triggerRef);
   let { isFocusVisible, focusProps } = useFocusRing();

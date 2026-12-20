@@ -25,7 +25,7 @@ publishedDate: "Dec 31 2025"
 
 https://speakerdeck.com/k1tikurisu/implementing-ai-in-large-scale-products
 
-その他フロントエンドエンジニアの探究活動について[サイボウズのフロントエンドエンジニアの探究活動について全てをお話します](https://blog.cybozu.io/entry/2025/08/19/113000)で全てをお話したり、W3Cに加入したことで[Web 標準動向](https://zenn.dev/cybozu_frontend/articles/web_standards_monthly_202509)を始めてみたりしました。[TPAC 2025参加記 - アクセシビリティの話](https://portfolio.hm8128.me/blog/tpac2025/)も併せてご覧ください。
+その他フロントエンドエンジニアの探究活動について[サイボウズのフロントエンドエンジニアの探究活動について全てをお話します](https://blog.cybozu.io/entry/2025/08/19/113000)で全てをお話したり、W3Cに加入したことで[Web 標準動向](https://zenn.dev/cybozu_frontend/articles/web_standards_monthly_202509)を始めてみたりしました。[TPAC 2025参加記 - アクセシビリティの話](https://weblog.hm8128.me/blog/tpac2025/)も併せてご覧ください。
 
 ここらへんは先輩たちの協力もあって成り立っている企画なので感謝してるし、今後はもっと同期や後輩たちも巻き込んでいきたいです。
 
@@ -37,24 +37,24 @@ https://speakerdeck.com/k1tikurisu/implementing-ai-in-large-scale-products
 
 技術的なところだとここらへんです。その他sizu.meやこのブログでいくつか書いています。
 
-- [DHS Trusted Tester Certification 取ってみた（Web a11y）](https://portfolio.hm8128.me/blog/trusted-tester)
-- [aria-label、ボタン/リンクに付けるか？アイコンに付けるか？](https://portfolio.hm8128.me/blog/aria-label-target)
+- [DHS Trusted Tester Certification 取ってみた（Web a11y）](https://weblog.hm8128.me/blog/trusted-tester)
+- [aria-label、ボタン/リンクに付けるか？アイコンに付けるか？](https://weblog.hm8128.me/blog/aria-label-target)
 - [a11y 上の理由で Deprecated になった HTML と ARIA まとめ](https://zenn.dev/cybozu_frontend/articles/deprecated-html-and-aria)
-- [`nameFrom: heading`とsectionheader/sectionfooterについて](https://portfolio.hm8128.me/blog/namefrom-heading)
-- [命令的な ARIA ライブリージョン：ARIA Notifyの紹介](https://portfolio.hm8128.me/blog/aria-notify-introduction)
-- [アクセシビリティツリーの写真の撮り方 - mehm8128のWeblog](https://portfolio.hm8128.me/blog/aria-snapshots/)
+- [`nameFrom: heading`とsectionheader/sectionfooterについて](https://weblog.hm8128.me/blog/namefrom-heading)
+- [命令的な ARIA ライブリージョン：ARIA Notifyの紹介](https://weblog.hm8128.me/blog/aria-notify-introduction)
+- [アクセシビリティツリーの写真の撮り方 - mehm8128のWeblog](https://weblog.hm8128.me/blog/aria-snapshots/)
 
 ### OSS
 
 これを読むと全てがわかります。
 
-https://portfolio.hm8128.me/blog/oss2025/
+https://weblog.hm8128.me/blog/oss2025/
 
 ### WAICへの参加
 
 これを読むと全てがわかります。
 
-https://portfolio.hm8128.me/blog/join-waic/
+https://weblog.hm8128.me/blog/join-waic/
 
 まだ定例会に1度参加しただけなので、来年から本格的に活動をしていきます。
 
