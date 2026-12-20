@@ -214,7 +214,7 @@ https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Selectors/:heading_funct
 ランキングづけページには含まれていませんが、issueが存在しているものです。
 先日以下の記事で紹介したInvestigationを、2027年も継続するかどうか評価するissueです。
 
-https://portfolio.hm8128.me/adv2026-as/day6/
+https://weblog.hm8128.me/adv2026-as/day6/
 
 ## まとめ
 

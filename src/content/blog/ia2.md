@@ -28,7 +28,7 @@ WSLではなくてWindows側に取ってきた人は、PowerShellでいい感じ
 
 このリポジトリはIDLを提供しているので、今回のC++以外からでも使うことができます。Claudeに聞いたところNVDAはPythonでIA2にアクセスしていると言っているのですが、PythonからC++を呼び出す処理がNVDAのソースコードに含まれていたのを前に見たので、あれはなんだったのか気になります。
 
-ちなみにIAccessible2のContributorsの一番最初にいるjcstehさんはW3CのARIA WGのメンバーで、Mozillaのエンジニアです。[TPAC](https://portfolio.hm8128.me/blog/tpac2025/)のときに実物を見ました。前にNVDAのco-lead developerだったとGitHubのプロフィールに記載があります。
+ちなみにIAccessible2のContributorsの一番最初にいるjcstehさんはW3CのARIA WGのメンバーで、Mozillaのエンジニアです。[TPAC](https://weblog.hm8128.me/blog/tpac2025/)のときに実物を見ました。前にNVDAのco-lead developerだったとGitHubのプロフィールに記載があります。
 
 ### x64 Native Tools Command Prompt
 

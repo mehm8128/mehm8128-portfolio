@@ -92,7 +92,7 @@ ASの問題に対して、WPTにテストケースを作成してPRを提出し�
 
 こちらはNVDAにPRを送った件です。
 
-以前[Accessibility APIでブラウザから情報を取得してみる - mehm8128のWeblog](https://portfolio.hm8128.me/blog/ia2/#nvda%E3%81%AE%E3%82%A2%E3%83%89%E3%82%AA%E3%83%B3%E7%B5%8C%E7%94%B1%E3%81%A7%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B7%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1%E3%82%92%E5%8F%96%E5%BE%97%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B)などでNVDAの中身自体は読んだことがあったものの、実際にコードを書いたり貢献したりするところまではできていなかったので、何かASに関連するissueがないかと漁っていました。そこで[NVDA does not announce contents of div with role="alert" containing a list · nvaccess/nvda](https://github.com/nvaccess/nvda/issues/14990)というissueを見つけ、比較的簡単に修正できそうだったのでやってみました。
+以前[Accessibility APIでブラウザから情報を取得してみる - mehm8128のWeblog](https://weblog.hm8128.me/blog/ia2/#nvda%E3%81%AE%E3%82%A2%E3%83%89%E3%82%AA%E3%83%B3%E7%B5%8C%E7%94%B1%E3%81%A7%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B7%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3%E6%83%85%E5%A0%B1%E3%82%92%E5%8F%96%E5%BE%97%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B)などでNVDAの中身自体は読んだことがあったものの、実際にコードを書いたり貢献したりするところまではできていなかったので、何かASに関連するissueがないかと漁っていました。そこで[NVDA does not announce contents of div with role="alert" containing a list · nvaccess/nvda](https://github.com/nvaccess/nvda/issues/14990)というissueを見つけ、比較的簡単に修正できそうだったのでやってみました。
 
 このissueは、`role="alert"`をつけた要素が表示されたときに、今まではボタンなど`FOCUSABLE`な要素しか読み上げられていなかったのですが、リスト関連のroleや見出し、paragraph roleなども読み上げるようにしてほしいという内容でした。
 

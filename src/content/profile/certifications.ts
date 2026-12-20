@@ -6,7 +6,7 @@ interface Certification {
 export const certifications = [
   {
     name: "DHS Trusted Tester Certification",
-    url: "https://portfolio.hm8128.me/blog/trusted-tester",
+    url: "https://weblog.hm8128.me/blog/trusted-tester",
   },
   {
     name: "kintone認定アソシエイト",
