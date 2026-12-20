@@ -13,7 +13,7 @@ import { rehypeCollapsibleTocIfHeadingExists } from "./src/functions/rehypeColla
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://portfolio.hm8128.me",
+  site: "https://weblog.hm8128.me",
   integrations: [mdx(), sitemap(), react()],
 
   markdown: {

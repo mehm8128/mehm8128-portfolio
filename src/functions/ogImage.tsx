@@ -1,23 +1,16 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "@vercel/og";
 
+const publicDir = join(process.cwd(), "public");
+
 export const generateOgImage = async (title: string, seriesTitle?: string) => {
-  const baseUrl = import.meta.env.SITE;
-  const fontNormalUrl = `${baseUrl}/font/NotoSansJP-Medium.ttf`;
-  const fontBoldUrl = `${baseUrl}/font/NotoSansJP-Bold.ttf`;
-  const iconUrl = `${baseUrl}/single_color_circle.svg`;
-
-  // フォントファイルをfetchで取得
-  const [fontNormalResponse, fontBoldResponse, iconResponse] =
-    await Promise.all([
-      fetch(fontNormalUrl),
-      fetch(fontBoldUrl),
-      fetch(iconUrl),
-    ]);
-
-  const fontNormal = await fontNormalResponse.arrayBuffer();
-  const fontBold = await fontBoldResponse.arrayBuffer();
-  const iconSvg = await iconResponse.text();
-  const iconBase64 = `data:image/svg+xml;base64,${Buffer.from(iconSvg).toString("base64")}`;
+  const [fontNormal, fontBold, iconSvg] = await Promise.all([
+    readFile(join(publicDir, "font/NotoSansJP-Medium.ttf")),
+    readFile(join(publicDir, "font/NotoSansJP-Bold.ttf")),
+    readFile(join(publicDir, "single_color_circle.svg")),
+  ]);
+  const iconBase64 = `data:image/svg+xml;base64,${iconSvg.toString("base64")}`;
 
   return new ImageResponse(
     <div
