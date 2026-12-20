@@ -191,7 +191,7 @@ if (percent < 100) {
 ```js
 document.ariaNotify(
   "Uploading file untitled-1 to the cloud.",
-  "task-progress-started"
+  "task-progress-started",
 );
 
 myfile.asyncFileUpload().then(() => {

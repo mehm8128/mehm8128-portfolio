@@ -38,7 +38,7 @@ function ListBox<T extends object>(props: AriaListBoxProps<T>) {
             <ListBoxSection key={item.key} section={item} state={state} />
           ) : (
             <Option key={item.key} item={item} state={state} />
-          )
+          ),
         )}
       </ul>
     </>

@@ -172,9 +172,9 @@ Biome.traversal.onQuery(
       ${consequent2}
     } else {
       ${alternative}
-    }`
+    }`,
     );
-  }
+  },
 );
 ```
 

@@ -8,7 +8,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check",
-    "lint:markup": "markuplint \"**/*.astro\" -p"
+    "lint:markup": "markuplint \"**/*.astro\" -p",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.0.0",

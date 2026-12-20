@@ -32,7 +32,7 @@ function Popover({ children, state, offset = 8, ...props }: PopoverProps) {
       offset,
       popoverRef,
     },
-    state
+    state,
   );
 
   return (

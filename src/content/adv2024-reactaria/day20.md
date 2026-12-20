@@ -38,7 +38,7 @@ function ComboBox(props) {
       listBoxRef,
       popoverRef,
     },
-    state
+    state,
   );
 
   return (
