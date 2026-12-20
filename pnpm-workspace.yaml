@@ -1,7 +1,6 @@
 allowBuilds:
   esbuild: true
   sharp: true
-  workerd: true
 
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:

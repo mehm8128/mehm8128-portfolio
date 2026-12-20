@@ -1,4 +1,10 @@
 {
   "name": "mehm8128-portfolio",
-  "pages_build_output_dir": "dist"
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "preview_urls": true,
+  "previews": {}
 }
