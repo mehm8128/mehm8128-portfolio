@@ -46,3 +46,8 @@
 .content em {
   font-style: italic;
 }
+
+/** kiso.cssのblock-size: autoでheight属性が効かないため、幅から高さを決める */
+.content iframe[src*="youtube.com/embed"] {
+  aspect-ratio: 16 / 9;
+}

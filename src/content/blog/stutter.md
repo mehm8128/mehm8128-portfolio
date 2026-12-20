@@ -31,7 +31,7 @@ https://ja.wikipedia.org/wiki/%E5%90%83%E9%9F%B3%E7%97%87
 
 最近こんな動画を見ました。障害のある職員を過度に特別視せず、必要なときに必要なサポートをするという市役所の環境についてのニュースです。
 
-https://www.youtube.com/watch?v=ReNKp3V1a_c
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ReNKp3V1a_c?si=JIDDpoPEa3MfGA78" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ちょうどいい距離感で、弊社も同じような環境であると感じています。
 チームに入るときに少しすり合わせておけば、それ以降はそれぞれのやりやすい方法で協働し、必要に応じてサポートを求められる環境。これは「多様な個性を重視」というCultureを理想的な方法で体現していると思います。
