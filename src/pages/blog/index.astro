@@ -1,12 +1,12 @@
 ---
 import Layout from "../../components/layouts/Layout.astro";
-import PostCard from "../../components/PostCard.astro";
+import EntryList from "../../components/EntryList.astro";
 import PostsByYear from "../../components/PostsByYear.astro";
 import SectionWrap from "../../components/SectionWrap.astro";
 import { SITE_TITLE } from "../../consts";
 import { getPosts, getSeries } from "../../functions/posts";
 
-const series = await getSeries();
+const series = getSeries();
 const posts = await getPosts();
 ---
 
@@ -17,15 +17,7 @@ const posts = await getPosts();
 
   <div class="sections">
     <SectionWrap headingText="Series" sectionId="series">
-      <ul class="series-list">
-        {
-          series.map((entry) => (
-            <li>
-              <PostCard entry={entry} />
-            </li>
-          ))
-        }
-      </ul>
+      <EntryList entries={series} />
     </SectionWrap>
 
     <SectionWrap headingText="Posts" sectionId="posts">
@@ -49,12 +41,5 @@ const posts = await getPosts();
     display: flex;
     flex-direction: column;
     gap: 3rem;
-  }
-
-  .series-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
-    gap: 1rem;
-    list-style: none;
   }
 </style>

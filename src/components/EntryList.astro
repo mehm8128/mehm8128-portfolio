@@ -1,0 +1,163 @@
+---
+import { formatDate, formatMonthDay } from "../functions/date";
+import type { Entry } from "../functions/posts";
+import ExternalIcon from "./ExternalIcon.astro";
+
+export interface Props {
+  entries: Entry[];
+  /** 記事の公開日を月日だけ左列に表示する。年ごとの見出しの下で使う */
+  dateColumn?: boolean;
+  /** 連載に「Series」ラベルを付ける。記事と連載を混ぜて並べる場合に使う */
+  labelSeries?: boolean;
+}
+
+const { entries, dateColumn = false, labelSeries = false } = Astro.props;
+---
+
+<ul class="entry-list">
+  {
+    entries.map((entry) => {
+      const showDateColumn = dateColumn && entry.type === "post";
+      const hasMeta =
+        (entry.type === "series" ? labelSeries : !showDateColumn) ||
+        !!entry.publisher;
+      return (
+        <li>
+          <a
+            href={entry.url}
+            class:list={["entry-link", { "date-column": showDateColumn }]}
+          >
+            <div class="entry-body">
+              <p
+                class="entry-title"
+                lang={entry.type === "post" ? entry.lang : undefined}
+              >
+                {entry.title}
+              </p>
+              {entry.type === "post" && entry.description && (
+                <p class="entry-description">{entry.description}</p>
+              )}
+              {hasMeta && (
+                <p class="entry-meta">
+                  {entry.type === "series"
+                    ? labelSeries && <span class="entry-label">Series</span>
+                    : !showDateColumn && (
+                        <time datetime={entry.publishedDate.toISOString()}>
+                          {formatDate(entry.publishedDate)}
+                        </time>
+                      )}
+                  {entry.publisher && (
+                    <span class="entry-publisher">
+                      {entry.publisher}
+                      <ExternalIcon />
+                    </span>
+                  )}
+                </p>
+              )}
+            </div>
+            {showDateColumn && (
+              <time
+                class="entry-date"
+                datetime={entry.publishedDate.toISOString()}
+              >
+                {formatMonthDay(entry.publishedDate)}
+              </time>
+            )}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .entry-list {
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .entry-list > li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .entry-link {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* リンク名がタイトルから始まるよう、DOM上は日付を後ろに置いて左列に表示する */
+  .entry-link.date-column {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "date body";
+    align-items: baseline;
+    column-gap: 1rem;
+  }
+
+  .entry-link:hover,
+  .entry-link:focus-visible {
+    background: var(--color-surface);
+  }
+
+  .entry-date {
+    grid-area: date;
+    color: var(--color-muted);
+    font-family: var(--font-code);
+    font-size: var(--font-size-sm);
+  }
+
+  .entry-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .entry-title {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    transition: var(--transition-fast);
+  }
+
+  .entry-link:hover .entry-title,
+  .entry-link:focus-visible .entry-title {
+    color: var(--color-accent);
+  }
+
+  .entry-description,
+  .entry-meta {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+  }
+
+  .entry-meta time {
+    font-family: var(--font-code);
+  }
+
+  .entry-label {
+    padding: 0 0.375rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .entry-publisher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+</style>

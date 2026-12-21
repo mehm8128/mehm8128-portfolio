@@ -1,34 +1,19 @@
 ---
 import SectionWrap from "../SectionWrap.astro";
-import PostCard from "../PostCard.astro";
+import EntryList from "../EntryList.astro";
 import { getFeaturedEntries } from "../../functions/posts";
 
 const entries = await getFeaturedEntries();
 ---
 
 <SectionWrap headingText="Featured Posts">
-  <ul class="featured-list">
-    {
-      entries.map((entry) => (
-        <li>
-          <PostCard entry={entry} compact />
-        </li>
-      ))
-    }
-  </ul>
+  <EntryList entries={entries} labelSeries />
   <p class="all-posts">
     <a href="/blog/">View all posts<span aria-hidden="true"> →</span></a>
   </p>
 </SectionWrap>
 
 <style>
-  .featured-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
-    gap: 1rem;
-    list-style: none;
-  }
-
   .all-posts {
     margin: 1rem 0 0;
     text-align: end;

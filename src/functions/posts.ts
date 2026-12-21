@@ -18,11 +18,6 @@ export interface SeriesEntry {
   type: "series";
   title: string;
   url: string;
-  startDate: Date;
-  /** 継続中の連載では未定義 */
-  endDate?: Date;
-  postCount?: number;
-  description?: string;
   /** 外部サイトに掲載された連載の掲載先 */
   publisher?: string;
 }
@@ -51,44 +46,16 @@ export async function getPosts(): Promise<PostEntry[]> {
   );
 }
 
-/** 連載を、開始日の新しい順に返す */
-export async function getSeries(): Promise<SeriesEntry[]> {
-  const entries = await Promise.all(
-    series.map(async (item): Promise<SeriesEntry | undefined> => {
-      if (!("collection" in item)) {
-        return {
-          type: "series",
-          ...item,
-          startDate: new Date(item.startDate),
-        };
-      }
-
-      const posts = await getCollection(item.collection);
-      if (posts.length === 0) {
-        return undefined;
-      }
-      const dates = posts.map((post) => post.data.publishedDate.valueOf());
-      return {
-        type: "series",
-        title: item.title,
-        url: item.url,
-        startDate: new Date(Math.min(...dates)),
-        endDate: new Date(Math.max(...dates)),
-        postCount: posts.length,
-      };
-    }),
-  );
-
-  return entries
-    .filter((entry) => entry !== undefined)
-    .toSorted((a, b) => b.startDate.valueOf() - a.startDate.valueOf());
+/** 連載を、`series.ts` に並べた順で返す */
+export function getSeries(): SeriesEntry[] {
+  return series.map((item): SeriesEntry => ({ type: "series", ...item }));
 }
 
 const normalizeUrl = (url: string) => url.replace(/\/$/, "");
 
 /** `featuredUrls` に指定された記事・連載を、指定された順に返す */
 export async function getFeaturedEntries(): Promise<Entry[]> {
-  const entries: Entry[] = [...(await getPosts()), ...(await getSeries())];
+  const entries: Entry[] = [...(await getPosts()), ...getSeries()];
   const entryByUrl = new Map(
     entries.map((entry) => [normalizeUrl(entry.url), entry]),
   );
