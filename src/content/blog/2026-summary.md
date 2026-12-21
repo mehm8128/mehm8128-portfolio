@@ -1,6 +1,6 @@
 ---
 title: "The まとめ of 2026"
-publishedDate: "Dec 31 2026"
+publishedDate: "Dec 22 2026"
 ---
 
 2026年をまとめていきます。
