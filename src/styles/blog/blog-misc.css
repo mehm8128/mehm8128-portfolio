@@ -48,7 +48,7 @@
 }
 
 /** 写真が画面を占領しないよう、Markdown画像の高さに上限を設ける */
-.content img[data-image-component] {
+.content p > img {
   max-block-size: 30rem;
   object-fit: contain;
 }
