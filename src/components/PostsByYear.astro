@@ -17,7 +17,7 @@ const postsByYear = Map.groupBy(posts, (post) => getYear(post.publishedDate));
     [...postsByYear].map(([year, postsOfYear]) => (
       <section>
         <h3 class="year-heading">{year}</h3>
-        <EntryList entries={postsOfYear} dateColumn />
+        <EntryList entries={postsOfYear} />
       </section>
     ))
   }

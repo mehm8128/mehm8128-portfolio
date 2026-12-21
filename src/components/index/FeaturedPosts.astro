@@ -1,21 +1,25 @@
 ---
+import UList from "../UList.astro";
+import ListItem from "../ListItem.astro";
 import SectionWrap from "../SectionWrap.astro";
-import EntryList from "../EntryList.astro";
 import { getFeaturedEntries } from "../../functions/posts";
 
 const entries = await getFeaturedEntries();
 ---
 
 <SectionWrap headingText="Featured Posts">
-  <EntryList entries={entries} labelSeries />
-  <p class="all-posts">
-    <a href="/blog/">View all posts<span aria-hidden="true"> →</span></a>
-  </p>
+  <UList>
+    {
+      entries.map((entry) => (
+        <ListItem>
+          <a
+            href={entry.url}
+            lang={entry.type === "post" ? entry.lang : undefined}
+          >
+            {entry.title}
+          </a>
+        </ListItem>
+      ))
+    }
+  </UList>
 </SectionWrap>
-
-<style>
-  .all-posts {
-    margin: 1rem 0 0;
-    text-align: end;
-  }
-</style>
