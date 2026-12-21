@@ -47,6 +47,12 @@
   font-style: italic;
 }
 
+/** 写真が画面を占領しないよう、Markdown画像の高さに上限を設ける */
+.content img[data-image-component] {
+  max-block-size: 30rem;
+  object-fit: contain;
+}
+
 /** kiso.cssのblock-size: autoでheight属性が効かないため、幅から高さを決める */
 .content iframe[src*="youtube.com/embed"] {
   aspect-ratio: 16 / 9;
