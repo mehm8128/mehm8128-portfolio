@@ -10,8 +10,9 @@ interface Series {
 
 export const series = [
   {
-    title: "Advent Calendar 2026 - Accessibility Supported",
-    url: "/adv2026-as/",
+    title: "Web 標準動向",
+    url: "https://zenn.dev/topics/cybozuwebstandards",
+    publisher: "Zenn",
   },
   {
     title: "Web Sustainability Guidelinesを読む会",
@@ -19,13 +20,12 @@ export const series = [
     publisher: "Zenn",
   },
   {
-    title: "Advent Calendar 2025 - Web Components",
-    url: "/adv2025-wc/",
+    title: "Advent Calendar 2026 - Accessibility Supported",
+    url: "/adv2026-as/",
   },
   {
-    title: "Web 標準動向",
-    url: "https://zenn.dev/topics/cybozuwebstandards",
-    publisher: "Zenn",
+    title: "Advent Calendar 2025 - Web Components",
+    url: "/adv2025-wc/",
   },
   {
     title: "Advent Calendar 2024 - React Aria",
