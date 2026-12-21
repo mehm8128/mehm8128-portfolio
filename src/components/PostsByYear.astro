@@ -1,0 +1,132 @@
+---
+import { formatMonthDay, getYear } from "../functions/date";
+import type { PostEntry } from "../functions/posts";
+import ExternalIcon from "./ExternalIcon.astro";
+
+export interface Props {
+  /** 公開日の新しい順に並んだ記事 */
+  posts: PostEntry[];
+}
+
+const { posts } = Astro.props;
+const postsByYear = Map.groupBy(posts, (post) => getYear(post.publishedDate));
+---
+
+<div class="year-groups">
+  {
+    [...postsByYear].map(([year, postsOfYear]) => (
+      <section>
+        <h3 class="year-heading">{year}</h3>
+        <ul class="posts-list">
+          {postsOfYear.map((post) => (
+            <li>
+              <a href={post.url} class="post-link">
+                <div class="post-body">
+                  <p class="post-title" lang={post.lang}>
+                    {post.title}
+                  </p>
+                  {post.description && (
+                    <p class="post-description">{post.description}</p>
+                  )}
+                  {post.publisher && (
+                    <p class="post-publisher">
+                      {post.publisher}
+                      <ExternalIcon />
+                    </p>
+                  )}
+                </div>
+                <time
+                  class="post-date"
+                  datetime={post.publishedDate.toISOString()}
+                >
+                  {formatMonthDay(post.publishedDate)}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .year-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .year-heading {
+    margin-bottom: 0.5rem;
+    color: var(--color-accent);
+    font-family: var(--font-code);
+    font-size: var(--font-size-xl);
+  }
+
+  .posts-list {
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .posts-list > li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* リンク名がタイトルから始まるよう、DOM上は日付を後ろに置いて左列に表示する */
+  .post-link {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "date body";
+    align-items: baseline;
+    column-gap: 1rem;
+    padding: 0.75rem 0.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .post-link:hover,
+  .post-link:focus-visible {
+    background: var(--color-surface);
+  }
+
+  .post-date {
+    grid-area: date;
+    color: var(--color-muted);
+    font-family: var(--font-code);
+    font-size: var(--font-size-sm);
+  }
+
+  .post-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .post-title {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    transition: var(--transition-fast);
+  }
+
+  .post-link:hover .post-title,
+  .post-link:focus-visible .post-title {
+    color: var(--color-accent);
+  }
+
+  .post-description,
+  .post-publisher {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .post-publisher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+</style>

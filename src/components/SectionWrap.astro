@@ -3,13 +3,15 @@ import { getRandomId } from "../functions/getRandomId";
 
 export interface Props {
   headingText: string;
+  /** ページ内リンク用のid */
+  sectionId?: string;
 }
 
-const { headingText } = Astro.props;
+const { headingText, sectionId } = Astro.props;
 const id = getRandomId();
 ---
 
-<section class="section-wrap" aria-labelledby={id}>
+<section class="section-wrap" id={sectionId} aria-labelledby={id}>
   <div class="section-header">
     <h2 class="section-heading" id={id}>
       {headingText}

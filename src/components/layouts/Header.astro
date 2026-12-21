@@ -3,8 +3,9 @@ import RssIcon from "./RssIcon.astro";
 
 const currentPath = Astro.url.pathname;
 const isHomePage = currentPath === "/";
-const isBlogPage = currentPath.startsWith("/blog");
-const isAdvPage = currentPath.startsWith("/adv");
+// アドベントカレンダー（/adv20xx-*）はBlogの連載として扱う
+const isBlogPage =
+  currentPath.startsWith("/blog") || currentPath.startsWith("/adv");
 ---
 
 <header class="header">
@@ -23,13 +24,6 @@ const isAdvPage = currentPath.startsWith("/adv");
         aria-current={isBlogPage ? "page" : undefined}
       >
         Blog
-      </a>
-      <a
-        href="/adv"
-        class:list={["nav-link", "nav-link-adv"]}
-        aria-current={isAdvPage ? "page" : undefined}
-      >
-        Adv
       </a>
     </div>
     <a href="/rss.xml" class="rss-link" target="_blank" rel="noreferrer">
@@ -79,10 +73,6 @@ const isAdvPage = currentPath.startsWith("/adv");
 
   .nav-link-blog {
     view-transition-name: nav-blog;
-  }
-
-  .nav-link-adv {
-    view-transition-name: nav-adv;
   }
 
   .nav-link:hover,
