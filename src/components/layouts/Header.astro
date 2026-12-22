@@ -44,17 +44,17 @@ const isBlogPage =
     z-index: var(--z-index-header);
   }
 
+  /* RSSリンクの幅に関係なくナビのリンクをヘッダーの中央に置くため、左右に同じ幅の列を取る */
   .nav {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
   }
 
   .nav-links {
+    grid-column: 2;
     display: flex;
     gap: 1.5rem;
-    justify-content: center;
-    flex: 1;
   }
 
   .nav-link {
@@ -103,6 +103,8 @@ const isBlogPage =
   }
 
   .rss-link {
+    grid-column: 3;
+    justify-self: end;
     color: var(--color-text);
     text-decoration: none;
     padding: 0.5rem;
@@ -110,7 +112,6 @@ const isBlogPage =
     transition: var(--transition-fast);
     display: flex;
     place-content: center;
-    flex-shrink: 0;
   }
 
   .rss-link:hover,
