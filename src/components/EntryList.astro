@@ -23,20 +23,22 @@ const { entries } = Astro.props;
             { "date-column": entry.type === "post" },
           ]}
         >
-          <p
-            class="entry-title"
-            lang={entry.type === "post" ? entry.lang : undefined}
-          >
-            {entry.title}
-          </p>
+          <div class="entry-heading">
+            <p
+              class="entry-title"
+              lang={entry.type === "post" ? entry.lang : undefined}
+            >
+              {entry.title}
+            </p>
+            {entry.publisher && (
+              <span class="entry-publisher">
+                {entry.publisher}
+                <ExternalIcon />
+              </span>
+            )}
+          </div>
           {entry.type === "post" && entry.description && (
             <p class="entry-description">{entry.description}</p>
-          )}
-          {entry.publisher && (
-            <span class="entry-publisher">
-              {entry.publisher}
-              <ExternalIcon />
-            </span>
           )}
           {entry.type === "post" && (
             <time
@@ -64,10 +66,10 @@ const { entries } = Astro.props;
 
   .entry-link {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     grid-template-areas:
-      "title publisher"
-      "description .";
+      "heading"
+      "description";
     align-items: baseline;
     column-gap: 1rem;
     padding: 0.75rem 0.5rem;
@@ -77,30 +79,23 @@ const { entries } = Astro.props;
 
   /* リンク名がタイトルから始まるよう、DOM上は日付を後ろに置いて左列に表示する */
   .entry-link.date-column {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
     grid-template-areas:
-      "date title publisher"
-      ". description .";
+      "date heading"
+      ". description";
   }
 
-  /* 幅が狭いとタイトルが窮屈になるので、掲載先は下の行の右端に置く */
+  .entry-heading {
+    grid-area: heading;
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  /* 幅が狭いとタイトルが窮屈になるので、同じ行に収まらない場合だけ掲載先を次の行に回す */
   @container (width < 600px) {
-    .entry-link {
-      grid-template-areas:
-        "title title"
-        "description description"
-        ". publisher";
-    }
-
-    .entry-link.date-column {
-      grid-template-areas:
-        "date title title"
-        ". description description"
-        ". . publisher";
-    }
-
-    .entry-publisher {
-      margin-top: 0.25rem;
+    .entry-heading {
+      flex-wrap: wrap;
     }
   }
 
@@ -117,7 +112,7 @@ const { entries } = Astro.props;
   }
 
   .entry-title {
-    grid-area: title;
+    flex: 1 1 auto;
     margin: 0;
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-tight);
@@ -138,8 +133,9 @@ const { entries } = Astro.props;
   }
 
   .entry-publisher {
-    grid-area: publisher;
     display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
     align-items: center;
     gap: 0.25rem;
     color: var(--color-muted);
