@@ -1,0 +1,145 @@
+---
+import { formatMonthDay } from "../functions/date";
+import type { Entry } from "../functions/posts";
+import ExternalIcon from "./ExternalIcon.astro";
+
+export interface Props {
+  /** 記事は年ごとの見出しの下に並べる前提で、公開日を月日だけ左列に表示する */
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="entry-list">
+  {
+    entries.map((entry) => (
+      <li>
+        <a
+          href={entry.url}
+          rel={entry.publisher ? "noreferrer" : undefined}
+          class:list={[
+            "entry-link",
+            { "date-column": entry.type === "post" },
+          ]}
+        >
+          <div class="entry-heading">
+            <p
+              class="entry-title"
+              lang={entry.type === "post" ? entry.lang : undefined}
+            >
+              {entry.title}
+            </p>
+            {entry.publisher && (
+              <span class="entry-publisher">
+                {entry.publisher}
+                <ExternalIcon />
+              </span>
+            )}
+          </div>
+          {entry.type === "post" && entry.description && (
+            <p class="entry-description">{entry.description}</p>
+          )}
+          {entry.type === "post" && (
+            <time
+              class="entry-date"
+              datetime={entry.publishedDate.toISOString()}
+            >
+              {formatMonthDay(entry.publishedDate)}
+            </time>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .entry-list {
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .entry-list > li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .entry-link {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "heading"
+      "description";
+    align-items: baseline;
+    column-gap: 1rem;
+    padding: 0.75rem 0.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* リンク名がタイトルから始まるよう、DOM上は日付を後ろに置いて左列に表示する */
+  .entry-link.date-column {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "date heading"
+      ". description";
+  }
+
+  .entry-heading {
+    grid-area: heading;
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  /* 幅が狭いとタイトルが窮屈になるので、同じ行に収まらない場合だけ掲載先を次の行に回す */
+  @container (width < 600px) {
+    .entry-heading {
+      flex-wrap: wrap;
+    }
+  }
+
+  .entry-link:hover,
+  .entry-link:focus-visible {
+    background: var(--color-surface);
+  }
+
+  .entry-date {
+    grid-area: date;
+    color: var(--color-muted);
+    font-family: var(--font-code);
+    font-size: var(--font-size-sm);
+  }
+
+  .entry-title {
+    flex: 1 1 auto;
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    transition: var(--transition-fast);
+  }
+
+  .entry-link:hover .entry-title,
+  .entry-link:focus-visible .entry-title {
+    color: var(--color-accent);
+  }
+
+  .entry-description {
+    grid-area: description;
+    margin: 0.25rem 0 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .entry-publisher {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+  }
+</style>

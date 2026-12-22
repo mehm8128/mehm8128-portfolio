@@ -1,18 +1,13 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../../components/layouts/Layout.astro";
+import EntryList from "../../components/EntryList.astro";
+import PostsByYear from "../../components/PostsByYear.astro";
+import SectionWrap from "../../components/SectionWrap.astro";
 import { SITE_TITLE } from "../../consts";
-import { formatDate } from "../../functions/date";
+import { getPosts, getSeries } from "../../functions/posts";
 
-const posts = (await getCollection("blog")).toSorted(
-  (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
-);
-
-const internalPosts = posts.map((post) => ({
-  ...post.data,
-  id: post.id,
-  url: `/blog/${post.id}/`,
-}));
+const series = getSeries();
+const posts = await getPosts();
 ---
 
 <Layout title={`Blog - ${SITE_TITLE}`}>
@@ -20,32 +15,15 @@ const internalPosts = posts.map((post) => ({
     <h1>Blog</h1>
   </div>
 
-  <ul class="posts-list">
-    {
-      internalPosts.map((post) => (
-        <li class="post-item">
-          <a href={post.url} class="post-link">
-            <div class="post-details">
-              <div class="post-content">
-                <p class="post-title">{post.title}</p>
-                {post.description && (
-                  <p class="post-description">{post.description}</p>
-                )}
-              </div>
-              <div class="post-meta">
-                <time
-                  class="post-date"
-                  datetime={post.publishedDate.toISOString()}
-                >
-                  {formatDate(post.publishedDate)}
-                </time>
-              </div>
-            </div>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="sections">
+    <SectionWrap headingText="Series" sectionId="series">
+      <EntryList entries={series} />
+    </SectionWrap>
+
+    <SectionWrap headingText="Posts" sectionId="posts">
+      <PostsByYear posts={posts} />
+    </SectionWrap>
+  </div>
 </Layout>
 
 <style>
@@ -59,80 +37,9 @@ const internalPosts = posts.map((post) => ({
     color: var(--color-accent);
   }
 
-  .posts-list {
+  .sections {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    list-style: none;
-  }
-
-  .post-item {
-    position: relative;
-    transition: var(--transition-fast);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-  }
-
-  .post-item:hover,
-  .post-item:focus-within {
-    transform: translateY(-2px);
-  }
-
-  .post-link {
-    display: flex;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    text-decoration: none;
-    transition: var(--transition-fast);
-    min-height: 120px;
-  }
-
-  .post-details {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .post-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .post-title {
-    color: var(--color-text);
-    margin: 0;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-tight);
-    transition: var(--transition-fast);
-  }
-
-  .post-link:hover .post-title,
-  .post-link:focus .post-title {
-    color: var(--color-accent);
-  }
-
-  .post-description {
-    color: var(--color-muted);
-    margin: 0;
-    line-height: var(--line-height-relaxed);
-  }
-
-  .post-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 1rem;
-    flex-shrink: 0;
-  }
-
-  .post-date {
-    color: var(--color-muted);
-    font-family: var(--font-code);
-    font-size: var(--font-size-sm);
+    gap: 3rem;
   }
 </style>

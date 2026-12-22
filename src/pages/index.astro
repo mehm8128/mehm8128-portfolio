@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import Background from "../components/index/Background.astro";
-import Blog from "../components/index/Blog.astro";
 import Certification from "../components/index/Certification.astro";
 import Contribution from "../components/index/Contribution.astro";
+import FeaturedPosts from "../components/index/FeaturedPosts.astro";
 import SocialLinks from "../components/index/SocialLinks.astro";
 import Layout from "../components/layouts/Layout.astro";
 import Sponsoring from "../components/layouts/Sponsoring.astro";
@@ -35,7 +35,7 @@ const id = getRandomId();
   </section>
 
   <div class="sections">
-    <Blog />
+    <FeaturedPosts />
     <Background />
     <Contribution />
     <Sponsoring />

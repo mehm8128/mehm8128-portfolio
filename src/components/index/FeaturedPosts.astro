@@ -1,0 +1,26 @@
+---
+import UList from "../UList.astro";
+import ListItem from "../ListItem.astro";
+import SectionWrap from "../SectionWrap.astro";
+import { getFeaturedEntries } from "../../functions/posts";
+
+const entries = await getFeaturedEntries();
+---
+
+<SectionWrap headingText="Featured Posts">
+  <UList>
+    {
+      entries.map((entry) => (
+        <ListItem>
+          <a
+            href={entry.url}
+            rel={entry.publisher ? "noreferrer" : undefined}
+            lang={entry.type === "post" ? entry.lang : undefined}
+          >
+            {entry.title}
+          </a>
+        </ListItem>
+      ))
+    }
+  </UList>
+</SectionWrap>

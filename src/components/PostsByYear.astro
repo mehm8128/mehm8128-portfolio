@@ -1,0 +1,39 @@
+---
+import { getYear } from "../functions/date";
+import type { PostEntry } from "../functions/posts";
+import EntryList from "./EntryList.astro";
+
+export interface Props {
+  /** 公開日の新しい順に並んだ記事 */
+  posts: PostEntry[];
+}
+
+const { posts } = Astro.props;
+const postsByYear = Map.groupBy(posts, (post) => getYear(post.publishedDate));
+---
+
+<div class="year-groups">
+  {
+    [...postsByYear].map(([year, postsOfYear]) => (
+      <section>
+        <h3 class="year-heading">{year}</h3>
+        <EntryList entries={postsOfYear} />
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .year-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .year-heading {
+    margin-bottom: 0.5rem;
+    color: var(--color-accent);
+    font-family: var(--font-code);
+    font-size: var(--font-size-xl);
+  }
+</style>

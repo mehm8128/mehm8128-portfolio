@@ -3,8 +3,9 @@ import RssIcon from "./RssIcon.astro";
 
 const currentPath = Astro.url.pathname;
 const isHomePage = currentPath === "/";
-const isBlogPage = currentPath.startsWith("/blog");
-const isAdvPage = currentPath.startsWith("/adv");
+// アドベントカレンダー（/adv20xx-*）はBlogの連載として扱う
+const isBlogPage =
+  currentPath.startsWith("/blog") || currentPath.startsWith("/adv");
 ---
 
 <header class="header">
@@ -23,13 +24,6 @@ const isAdvPage = currentPath.startsWith("/adv");
         aria-current={isBlogPage ? "page" : undefined}
       >
         Blog
-      </a>
-      <a
-        href="/adv"
-        class:list={["nav-link", "nav-link-adv"]}
-        aria-current={isAdvPage ? "page" : undefined}
-      >
-        Adv
       </a>
     </div>
     <a href="/rss.xml" class="rss-link" target="_blank" rel="noreferrer">
@@ -50,17 +44,17 @@ const isAdvPage = currentPath.startsWith("/adv");
     z-index: var(--z-index-header);
   }
 
+  /* RSSリンクの幅に関係なくナビのリンクをヘッダーの中央に置くため、左右に同じ幅の列を取る */
   .nav {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
   }
 
   .nav-links {
+    grid-column: 2;
     display: flex;
     gap: 1.5rem;
-    justify-content: center;
-    flex: 1;
   }
 
   .nav-link {
@@ -79,10 +73,6 @@ const isAdvPage = currentPath.startsWith("/adv");
 
   .nav-link-blog {
     view-transition-name: nav-blog;
-  }
-
-  .nav-link-adv {
-    view-transition-name: nav-adv;
   }
 
   .nav-link:hover,
@@ -113,6 +103,8 @@ const isAdvPage = currentPath.startsWith("/adv");
   }
 
   .rss-link {
+    grid-column: 3;
+    justify-self: end;
     color: var(--color-text);
     text-decoration: none;
     padding: 0.5rem;
@@ -120,7 +112,6 @@ const isAdvPage = currentPath.startsWith("/adv");
     transition: var(--transition-fast);
     display: flex;
     place-content: center;
-    flex-shrink: 0;
   }
 
   .rss-link:hover,

@@ -21,6 +21,10 @@ setDefaultAutoSelectFamilyAttemptTimeout(1000);
 export default defineConfig({
   site: "https://weblog.hm8128.me",
   integrations: [mdx(), sitemap(), react()],
+  // アドベントカレンダーの一覧は /blog の「Series」に統合した
+  redirects: {
+    "/adv": "/blog/#series",
+  },
 
   markdown: {
     remarkPlugins: [
