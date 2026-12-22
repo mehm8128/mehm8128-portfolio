@@ -2,7 +2,7 @@
 import UList from "../UList.astro";
 import ListItem from "../ListItem.astro";
 import SectionWrap from "../SectionWrap.astro";
-import { getFeaturedEntries, isExternalUrl } from "../../functions/posts";
+import { getFeaturedEntries } from "../../functions/posts";
 
 const entries = await getFeaturedEntries();
 ---
@@ -14,7 +14,7 @@ const entries = await getFeaturedEntries();
         <ListItem>
           <a
             href={entry.url}
-            rel={isExternalUrl(entry.url) ? "noreferrer" : undefined}
+            rel={entry.publisher ? "noreferrer" : undefined}
             lang={entry.type === "post" ? entry.lang : undefined}
           >
             {entry.title}

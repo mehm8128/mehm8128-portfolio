@@ -1,6 +1,6 @@
 ---
 import { formatMonthDay } from "../functions/date";
-import { isExternalUrl, type Entry } from "../functions/posts";
+import type { Entry } from "../functions/posts";
 import ExternalIcon from "./ExternalIcon.astro";
 
 export interface Props {
@@ -17,7 +17,7 @@ const { entries } = Astro.props;
       <li>
         <a
           href={entry.url}
-          rel={isExternalUrl(entry.url) ? "noreferrer" : undefined}
+          rel={entry.publisher ? "noreferrer" : undefined}
           class:list={[
             "entry-link",
             { "date-column": entry.type === "post" },

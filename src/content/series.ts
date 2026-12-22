@@ -4,7 +4,7 @@
 interface Series {
   title: string;
   url: string;
-  /** 外部サイトに掲載された連載の掲載先 */
+  /** 外部サイトに掲載された連載の掲載先。外部の連載では必ず指定する */
   publisher?: string;
 }
 

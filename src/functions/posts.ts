@@ -9,7 +9,7 @@ export interface PostEntry {
   url: string;
   publishedDate: Date;
   description?: string;
-  /** 外部サイトに掲載された記事の掲載先 */
+  /** 外部サイトに掲載された記事の掲載先。外部リンクかどうかの判定にも使う */
   publisher?: string;
   lang?: string;
 }
@@ -18,7 +18,7 @@ export interface SeriesEntry {
   type: "series";
   title: string;
   url: string;
-  /** 外部サイトに掲載された連載の掲載先 */
+  /** 外部サイトに掲載された連載の掲載先。外部リンクかどうかの判定にも使う */
   publisher?: string;
 }
 
@@ -51,8 +51,6 @@ export const getSeries = (): SeriesEntry[] =>
   series.map((item): SeriesEntry => ({ type: "series", ...item }));
 
 const normalizeUrl = (url: string) => url.replace(/\/$/, "");
-
-export const isExternalUrl = (url: string) => /^https?:\/\//.test(url);
 
 /** `featuredUrls` に指定された記事・連載を、指定された順に返す */
 export const getFeaturedEntries = async (): Promise<Entry[]> => {
