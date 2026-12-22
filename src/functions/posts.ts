@@ -25,7 +25,7 @@ export interface SeriesEntry {
 export type Entry = PostEntry | SeriesEntry;
 
 /** このサイトの記事と外部記事を、公開日の新しい順に返す */
-export async function getPosts(): Promise<PostEntry[]> {
+export const getPosts = async (): Promise<PostEntry[]> => {
   const internalPosts = (await getCollection("blog")).map(
     (post): PostEntry => ({
       type: "post",
@@ -44,17 +44,18 @@ export async function getPosts(): Promise<PostEntry[]> {
   return [...internalPosts, ...external].toSorted(
     (a, b) => b.publishedDate.valueOf() - a.publishedDate.valueOf(),
   );
-}
+};
 
 /** 連載を、`series.ts` に並べた順で返す */
-export function getSeries(): SeriesEntry[] {
-  return series.map((item): SeriesEntry => ({ type: "series", ...item }));
-}
+export const getSeries = (): SeriesEntry[] =>
+  series.map((item): SeriesEntry => ({ type: "series", ...item }));
 
 const normalizeUrl = (url: string) => url.replace(/\/$/, "");
 
+export const isExternalUrl = (url: string) => /^https?:\/\//.test(url);
+
 /** `featuredUrls` に指定された記事・連載を、指定された順に返す */
-export async function getFeaturedEntries(): Promise<Entry[]> {
+export const getFeaturedEntries = async (): Promise<Entry[]> => {
   const entries: Entry[] = [...(await getPosts()), ...getSeries()];
   const entryByUrl = new Map(
     entries.map((entry) => [normalizeUrl(entry.url), entry]),
@@ -69,4 +70,4 @@ export async function getFeaturedEntries(): Promise<Entry[]> {
     }
     return entry;
   });
-}
+};
