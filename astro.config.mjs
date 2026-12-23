@@ -9,6 +9,10 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import remarkCallout from "@r4ai/remark-callout";
 import react from "@astrojs/react";
 import { remarkLinkCardWithConcurrencyLimit } from "./src/functions/remarkLinkCardWithConcurrencyLimit.ts";
+import {
+  remarkPrefetchYouTubeOEmbed,
+  youtubeOEmbeds,
+} from "./src/functions/remarkPrefetchYouTubeOEmbed.ts";
 import { rehypeRemoveFootnoteLabel } from "./src/functions/rehypeRemoveFootnoteLabel.ts";
 import { rehypeCollapsibleTocIfHeadingExists } from "./src/functions/rehypeCollapsibleTocIfHeadingExists.ts";
 
@@ -29,16 +33,28 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [
       remarkCallout,
+      remarkPrefetchYouTubeOEmbed,
       [
         remarkLinkCardWithConcurrencyLimit,
         {
           ogTransformer: (
             /** @type {import("remark-link-card-plus").OgData} */ ogData,
+            /** @type {URL} */ url,
           ) => {
+            const oEmbed = youtubeOEmbeds.get(url.searchParams.get("v") ?? "");
+            const og =
+              oEmbed && ogData.title !== oEmbed.title
+                ? {
+                    ...ogData,
+                    title: oEmbed.title,
+                    description: oEmbed.author_name,
+                    imageUrl: oEmbed.thumbnail_url,
+                  }
+                : ogData;
             return {
-              ...ogData,
-              title: ogData.title?.replace(/</g, "&#x3C;"),
-              description: ogData.description?.replace(/</g, "&#x3C;"),
+              ...og,
+              title: og.title?.replace(/</g, "&#x3C;"),
+              description: og.description?.replace(/</g, "&#x3C;"),
             };
           },
         },
