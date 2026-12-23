@@ -17,6 +17,29 @@ import { rehypeCollapsibleTocIfHeadingExists } from "./src/functions/rehypeColla
 // リンクカードのOGP取得がETIMEDOUTで失敗してしまうので、猶予を延ばす。
 setDefaultAutoSelectFamilyAttemptTimeout(1000);
 
+// Cloudflareのビルド環境からYouTubeのOGPを取得すると動画情報のないページが返ってくるため、
+// 事前にoEmbed APIでタイトルとサムネイルを取得しておき、ogTransformerで差し替える。
+/** @type {Map<string, { title: string, author_name: string, thumbnail_url: string }>} */
+const youtubeOEmbeds = new Map();
+function remarkPrefetchYouTubeOEmbed() {
+  return async (/** @type {unknown} */ tree) => {
+    const matches = JSON.stringify(tree).matchAll(
+      /youtube\.com\/watch\?v=([\w-]+)/g,
+    );
+    const videoIds = new Set(Array.from(matches, (match) => match[1]));
+    await Promise.all(
+      [...videoIds].map(async (videoId) => {
+        const response = await fetch(
+          `https://www.youtube.com/oembed?url=https://youtu.be/${videoId}`,
+        ).catch(() => undefined);
+        if (response?.ok) {
+          youtubeOEmbeds.set(videoId, await response.json());
+        }
+      }),
+    );
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://weblog.hm8128.me",
@@ -29,16 +52,28 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [
       remarkCallout,
+      remarkPrefetchYouTubeOEmbed,
       [
         remarkLinkCardWithConcurrencyLimit,
         {
           ogTransformer: (
             /** @type {import("remark-link-card-plus").OgData} */ ogData,
+            /** @type {URL} */ url,
           ) => {
+            const oEmbed = youtubeOEmbeds.get(url.searchParams.get("v") ?? "");
+            const og =
+              oEmbed && ogData.title !== oEmbed.title
+                ? {
+                    ...ogData,
+                    title: oEmbed.title,
+                    description: oEmbed.author_name,
+                    imageUrl: oEmbed.thumbnail_url,
+                  }
+                : ogData;
             return {
-              ...ogData,
-              title: ogData.title?.replace(/</g, "&#x3C;"),
-              description: ogData.description?.replace(/</g, "&#x3C;"),
+              ...og,
+              title: og.title?.replace(/</g, "&#x3C;"),
+              description: og.description?.replace(/</g, "&#x3C;"),
             };
           },
         },
