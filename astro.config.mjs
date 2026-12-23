@@ -9,6 +9,10 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import remarkCallout from "@r4ai/remark-callout";
 import react from "@astrojs/react";
 import { remarkLinkCardWithConcurrencyLimit } from "./src/functions/remarkLinkCardWithConcurrencyLimit.ts";
+import {
+  remarkPrefetchYouTubeOEmbed,
+  youtubeOEmbeds,
+} from "./src/functions/remarkPrefetchYouTubeOEmbed.ts";
 import { rehypeRemoveFootnoteLabel } from "./src/functions/rehypeRemoveFootnoteLabel.ts";
 import { rehypeCollapsibleTocIfHeadingExists } from "./src/functions/rehypeCollapsibleTocIfHeadingExists.ts";
 
@@ -16,29 +20,6 @@ import { rehypeCollapsibleTocIfHeadingExists } from "./src/functions/rehypeColla
 // ビルド中はイベントループが混み合うため、IPv6が使えない環境（WSLなど）ではIPv4の接続も打ち切られ、
 // リンクカードのOGP取得がETIMEDOUTで失敗してしまうので、猶予を延ばす。
 setDefaultAutoSelectFamilyAttemptTimeout(1000);
-
-// Cloudflareのビルド環境からYouTubeのOGPを取得すると動画情報のないページが返ってくるため、
-// 事前にoEmbed APIでタイトルとサムネイルを取得しておき、ogTransformerで差し替える。
-/** @type {Map<string, { title: string, author_name: string, thumbnail_url: string }>} */
-const youtubeOEmbeds = new Map();
-function remarkPrefetchYouTubeOEmbed() {
-  return async (/** @type {unknown} */ tree) => {
-    const matches = JSON.stringify(tree).matchAll(
-      /youtube\.com\/watch\?v=([\w-]+)/g,
-    );
-    const videoIds = new Set(Array.from(matches, (match) => match[1]));
-    await Promise.all(
-      [...videoIds].map(async (videoId) => {
-        const response = await fetch(
-          `https://www.youtube.com/oembed?url=https://youtu.be/${videoId}`,
-        ).catch(() => undefined);
-        if (response?.ok) {
-          youtubeOEmbeds.set(videoId, await response.json());
-        }
-      }),
-    );
-  };
-}
 
 // https://astro.build/config
 export default defineConfig({
