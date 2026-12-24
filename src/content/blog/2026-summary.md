@@ -71,6 +71,9 @@ https://weblog.hm8128.me/blog/web-sustainability/
 
 - [Every Layout | ボーンデジタル](https://www.borndigital.co.jp/book/24204/)
   - 積んでたけどついに読んだ
+- [単体テストの考え方/使い方 | マイナビブックス](https://book.mynavi.jp/ec/products/detail/id=134252)
+  - 単体テストの本
+  - C#だけど、フロントエンドでも使える考え方が多くて良かった
 - [Tidy First? | オライリー・ジャパン](https://www.oreilly.co.jp/books/9784814400911/)
   - 整頓の話。薄くて読みやすかった
 - [ダークパターン　人を欺くデザインの手口と対策 | ビー・エヌ・エヌ](https://bnn.co.jp/products/9784802512930)
